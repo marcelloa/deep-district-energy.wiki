@@ -10,10 +10,10 @@ Variables, parameters, and underlying model equations are provided below.
 
 **Variables**
 
-- ![eq](https://latex.codecogs.com/svg.latex?T_{\text{src}}): source temperature [°C]  
+- ![eq](https://latex.codecogs.com/svg.latex?T_%7B%5Ctext%7Bsrc%7D%7D): source temperature [°C]  
   (T_air for air models, T_to_src for water models)
 
-- ![eq](https://latex.codecogs.com/svg.latex?T_{\text{use}}): load temperature [°C]  
+- ![eq](https://latex.codecogs.com/svg.latex?T_%7B%5Ctext%7Buse%7D%7D): load temperature [°C]  
   (T_to_use)
 
 - ![eq](https://latex.codecogs.com/svg.latex?PLR): part-load ratio (0 < PLR ≤ 1)
@@ -22,77 +22,77 @@ Variables, parameters, and underlying model equations are provided below.
 
 **Nominal parameters (heating)**
 
-- ![eq](https://latex.codecogs.com/svg.latex?COP_n,\;Q_{n,h},\;T_{src,n,h},\;T_{use,n,h})
+- ![eq](https://latex.codecogs.com/svg.latex?COP_n%2C%5C%3BQ_%7Bn%2Ch%7D%2C%5C%3BT_%7Bsrc%2Cn%2Ch%7D%2C%5C%3BT_%7Buse%2Cn%2Ch%7D)
 
 **Nominal parameters (cooling)**
 
-- ![eq](https://latex.codecogs.com/svg.latex?EER_n,\;Q_{n,c},\;T_{src,n,c},\;T_{use,n,c})
+- ![eq](https://latex.codecogs.com/svg.latex?EER_n%2C%5C%3BQ_%7Bn%2Cc%7D%2C%5C%3BT_%7Bsrc%2Cn%2Cc%7D%2C%5C%3BT_%7Buse%2Cn%2Cc%7D)
 
 ---
 
 **Model parameters**
 
-- ![eq](https://latex.codecogs.com/svg.latex?\Delta e_h,\;\Delta c_h,\;\Delta e_c,\;\Delta c_c)
-- ![eq](https://latex.codecogs.com/svg.latex?p_h,\;r_h,\;p_c,\;r_c)
+- ![eq](https://latex.codecogs.com/svg.latex?%5CDelta%20e_h%2C%5C%3B%5CDelta%20c_h%2C%5C%3B%5CDelta%20e_c%2C%5C%3B%5CDelta%20c_c)
+- ![eq](https://latex.codecogs.com/svg.latex?p_h%2C%5C%3Br_h%2C%5C%3Bp_c%2C%5C%3Br_c)
 
-- ![eq](https://latex.codecogs.com/svg.latex?a_{0,h},\;a_{1,h},\;a_{2,h})
-- ![eq](https://latex.codecogs.com/svg.latex?a_{0,h}+a_{1,h}+a_{2,h}=1)
+- ![eq](https://latex.codecogs.com/svg.latex?a_%7B0%2Ch%7D%2C%5C%3Ba_%7B1%2Ch%7D%2C%5C%3Ba_%7B2%2Ch%7D)
+- ![eq](https://latex.codecogs.com/svg.latex?a_%7B0%2Ch%7D%2Ba_%7B1%2Ch%7D%2Ba_%7B2%2Ch%7D%3D1)
 
-- ![eq](https://latex.codecogs.com/svg.latex?a_{0,c},\;a_{1,c},\;a_{2,c})
-- ![eq](https://latex.codecogs.com/svg.latex?a_{0,c}+a_{1,c}+a_{2,c}=1)
+- ![eq](https://latex.codecogs.com/svg.latex?a_%7B0%2Cc%7D%2C%5C%3Ba_%7B1%2Cc%7D%2C%5C%3Ba_%7B2%2Cc%7D)
+- ![eq](https://latex.codecogs.com/svg.latex?a_%7B0%2Cc%7D%2Ba_%7B1%2Cc%7D%2Ba_%7B2%2Cc%7D%3D1)
 
 ---
 
 **Frost parameters (air-source only)**
 
-- ![eq](https://latex.codecogs.com/svg.latex?\alpha_Q,\;\alpha_{COP},\;T_0,\;b)
+- ![eq](https://latex.codecogs.com/svg.latex?%5Calpha_Q%2C%5C%3B%5Calpha_%7BCOP%7D%2C%5C%3BT_0%2C%5C%3Bb)
 
 ---
 
 ## 2. Heating Mode
 
-![eq](https://latex.codecogs.com/svg.latex?T_{e,h}=T_{src}-\Delta e_h+273.15)
+![eq](https://latex.codecogs.com/svg.latex?T_%7Be%2Ch%7D%3DT_%7Bsrc%7D-%5CDelta%20e_h%2B273.15)
 
-![eq](https://latex.codecogs.com/svg.latex?T_{c,h}=T_{use}+\Delta c_h+273.15)
+![eq](https://latex.codecogs.com/svg.latex?T_%7Bc%2Ch%7D%3DT_%7Buse%7D%2B%5CDelta%20c_h%2B273.15)
 
-![eq](https://latex.codecogs.com/svg.latex?\Delta T_h=\max(T_{c,h}-T_{e,h},10))
+![eq](https://latex.codecogs.com/svg.latex?%5CDelta%20T_h%3D%5Cmax(T_%7Bc%2Ch%7D-T_%7Be%2Ch%7D%2C10))
 
-![eq](https://latex.codecogs.com/svg.latex?F_h=\frac{T_{c,h}}{T_{c,h}-T_{e,h}})
+![eq](https://latex.codecogs.com/svg.latex?F_h%3D%5Cfrac%7BT_%7Bc%2Ch%7D%7D%7BT_%7Bc%2Ch%7D-T_%7Be%2Ch%7D%7D)
 
-![eq](https://latex.codecogs.com/svg.latex?COP_{max}=COP_n\left(\frac{F_h}{F_{n,h}}\right)^{p_h})
+![eq](https://latex.codecogs.com/svg.latex?COP_%7Bmax%7D%3DCOP_n%5Cleft(%5Cfrac%7BF_h%7D%7BF_%7Bn%2Ch%7D%7D%5Cright)%5E%7Bp_h%7D)
 
-![eq](https://latex.codecogs.com/svg.latex?Q_{max,h}=W_{n,h}\cdot COP_{max,h}\left(\frac{\Delta T_h}{\Delta T_{n,h}}\right)^{r_h})
+![eq](https://latex.codecogs.com/svg.latex?Q_%7Bmax%2Ch%7D%3DW_%7Bn%2Ch%7D%5Ccdot%20COP_%7Bmax%7D%5Cleft(%5Cfrac%7B%5CDelta%20T_h%7D%7B%5CDelta%20T_%7Bn%2Ch%7D%7D%5Cright)%5E%7Br_h%7D)
 
-![eq](https://latex.codecogs.com/svg.latex?\phi_h(PLR)=a_{0,h}+a_{1,h}PLR+a_{2,h}PLR^2)
+![eq](https://latex.codecogs.com/svg.latex?%5Cphi_h(PLR)%3Da_%7B0%2Ch%7D%2Ba_%7B1%2Ch%7DPLR%2Ba_%7B2%2Ch%7DPLR%5E2)
 
-![eq](https://latex.codecogs.com/svg.latex?S_T(T_{src})=\frac{1}{1+\exp(b(T_{src}-T_0))})
+![eq](https://latex.codecogs.com/svg.latex?S_T(T_%7Bsrc%7D)%3D%5Cfrac%7B1%7D%7B1%2B%5Cexp(b(T_%7Bsrc%7D-T_0))%7D)
 
-![eq](https://latex.codecogs.com/svg.latex?COP=COP_{max}\cdot\frac{PLR}{\phi_h(PLR)}\cdot(1-\alpha_{COP}S_T(T_{src})))
+![eq](https://latex.codecogs.com/svg.latex?COP%3DCOP_%7Bmax%7D%5Ccdot%5Cfrac%7BPLR%7D%7B%5Cphi_h(PLR)%7D%5Ccdot(1-%5Calpha_%7BCOP%7DS_T(T_%7Bsrc%7D)))
 
-![eq](https://latex.codecogs.com/svg.latex?Q_h=PLR\cdot Q_{max,h}\cdot(1-\alpha_QS_T(T_{src})))
+![eq](https://latex.codecogs.com/svg.latex?Q_h%3DPLR%5Ccdot%20Q_%7Bmax%2Ch%7D%5Ccdot(1-%5Calpha_QS_T(T_%7Bsrc%7D)))
 
-![eq](https://latex.codecogs.com/svg.latex?W_h=\frac{Q_h}{COP})
+![eq](https://latex.codecogs.com/svg.latex?W_h%3D%5Cfrac%7BQ_h%7D%7BCOP%7D)
 
 ---
 
 ## 3. Cooling Mode
 
-![eq](https://latex.codecogs.com/svg.latex?T_{e,c}=T_{use}-\Delta e_c+273.15)
+![eq](https://latex.codecogs.com/svg.latex?T_%7Be%2Cc%7D%3DT_%7Buse%7D-%5CDelta%20e_c%2B273.15)
 
-![eq](https://latex.codecogs.com/svg.latex?T_{c,c}=T_{src}+\Delta c_c+273.15)
+![eq](https://latex.codecogs.com/svg.latex?T_%7Bc%2Cc%7D%3DT_%7Bsrc%7D%2B%5CDelta%20c_c%2B273.15)
 
-![eq](https://latex.codecogs.com/svg.latex?\Delta T_c=\max(T_{c,c}-T_{e,c},10))
+![eq](https://latex.codecogs.com/svg.latex?%5CDelta%20T_c%3D%5Cmax(T_%7Bc%2Cc%7D-T_%7Be%2Cc%7D%2C10))
 
-![eq](https://latex.codecogs.com/svg.latex?G_c=\frac{T_{e,c}}{T_{c,c}-T_{e,c}})
+![eq](https://latex.codecogs.com/svg.latex?G_c%3D%5Cfrac%7BT_%7Be%2Cc%7D%7D%7BT_%7Bc%2Cc%7D-T_%7Be%2Cc%7D%7D)
 
-![eq](https://latex.codecogs.com/svg.latex?EER_{max}=EER_n\left(\frac{G_c}{G_{n,c}}\right)^{p_c})
+![eq](https://latex.codecogs.com/svg.latex?EER_%7Bmax%7D%3DEER_n%5Cleft(%5Cfrac%7BG_c%7D%7BG_%7Bn%2Cc%7D%7D%5Cright)%5E%7Bp_c%7D)
 
-![eq](https://latex.codecogs.com/svg.latex?Q_{max,c}=W_{n,c}\cdot EER_{max}\left(\frac{\Delta T_c}{\Delta T_{n,c}}\right)^{r_c})
+![eq](https://latex.codecogs.com/svg.latex?Q_%7Bmax%2Cc%7D%3DW_%7Bn%2Cc%7D%5Ccdot%20EER_%7Bmax%7D%5Cleft(%5Cfrac%7B%5CDelta%20T_c%7D%7B%5CDelta%20T_%7Bn%2Cc%7D%7D%5Cright)%5E%7Br_c%7D)
 
-![eq](https://latex.codecogs.com/svg.latex?\phi_c(PLR)=a_{0,c}+a_{1,c}PLR+a_{2,c}PLR^2)
+![eq](https://latex.codecogs.com/svg.latex?%5Cphi_c(PLR)%3Da_%7B0%2Cc%7D%2Ba_%7B1%2Cc%7DPLR%2Ba_%7B2%2Cc%7DPLR%5E2)
 
-![eq](https://latex.codecogs.com/svg.latex?EER=EER_{max}\cdot\frac{PLR}{\phi_c(PLR)})
+![eq](https://latex.codecogs.com/svg.latex?EER%3DEER_%7Bmax%7D%5Ccdot%5Cfrac%7BPLR%7D%7B%5Cphi_c(PLR)%7D)
 
-![eq](https://latex.codecogs.com/svg.latex?Q_c=PLR\cdot Q_{max,c})
+![eq](https://latex.codecogs.com/svg.latex?Q_c%3DPLR%5Ccdot%20Q_%7Bmax%2Cc%7D)
 
-![eq](https://latex.codecogs.com/svg.latex?W_c=\frac{Q_c}{EER})
+![eq](https://latex.codecogs.com/svg.latex?W_c%3D%5Cfrac%7BQ_c%7D%7BEER%7D)
