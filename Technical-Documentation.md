@@ -8,6 +8,7 @@ This wiki provides the technical reference for the input data structure and inte
 ### General
 - [Technical Reference](Technical-Reference)
 - [Input Structure](Input-Structure)
+- [Heat Pump model](Heat-Pump-model)
 
 ### Model Components
 - [Buildings](Buildings)

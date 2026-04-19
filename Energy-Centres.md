@@ -32,10 +32,19 @@ Water-water reversible heat pump (WWHPC) with thermal energy storage.
 
 | Parameter | Type | Unit | Description |
 |----------|------|------|------------|
-| `WWHPC.Q_heat_nom` | number | W | Heating capacity |
-| `WWHPC.COP_nom` | number | - | Coefficient of performance |
-| `WWHPC.Q_cool_nom` | number | W | Cooling capacity |
-| `WWHPC.EER_nom` | number | - | Cooling efficiency |
+| `WWHPC.Q_heat_nom` | number | W | Heating capacity at nominal condition |
+| `WWHPC.COP_nom` | number | - | Coefficient of performance (heating mode) at nominal condition |
+| `WWHPC.T_hwo_nom` | number | °C | Nominal hot-water outlet temperature (heating mode) |
+| `WWHPC.T_cwo_h_nom` | number | °C | Nominal cold-water outlet temperature in heating mode |
+| `WWHPC.Q_cool_nom` | number | W | Cooling capacity at nominal condition |
+| `WWHPC.EER_nom` | number | - | Energy efficiency ratio (cooling mode) at nominal condition |
+| `WWHPC.T_cwo_nom` | number | °C | Nominal cold-water outlet temperature (cooling mode) |
+| `WWHPC.T_hwo_c_nom` | number | °C | Nominal hot-water outlet temperature in cooling mode |
+| `WWHPC.W_standby` | number | W | Standby electrical power |
+| `WWHPC.model_type` | integer | - | Heat pump model type identifier (1=Carnot+PLR model) |
+| `WWHPC.model_par` | array[number] | - | Model parameters (*). |
+
+(*) See [Heat Pump model](Heat-Pump-model)
 
 ---
 
@@ -48,11 +57,19 @@ Same as C000 but with air-source reversible heat pump/chiller (ASHPC).
 
 | Parameter | Type | Unit | Description |
 |----------|------|------|------------|
-| `ASHPC.Q_heat_nom` | number | W | Heating capacity |
-| `ASHPC.COP_nom` | number | - | Efficiency |
-| `ASHPC.Q_cool_nom` | number | W | Cooling capacity |
-| `ASHPC.EER_nom` | number | - | Cooling efficiency |
-| `ASHPC.T_air_nom` | number | °C | Reference air temperature |
+| `ASHPC.Q_heat_nom` | number | W | Heating capacity at nominal condition|
+| `ASHPC.COP_nom` | number | - | Coefficient of performance (heating mode) at nominal condition |
+| `ASHPC.T_hwo_nom` | number | °C | Nominal hot-water outlet temperature in heating mode |
+| `ASHPC.T_air_h_nom` | number | °C | Air temperature at nominal condition in heating mode |
+| `ASHPC.Q_cool_nom` | number | W | Cooling capacity at nominal condition |
+| `ASHPC.EER_nom` | number | - | Energy efficiency ratio (cooling mode) at nominal condition |
+| `ASHPC.T_cwo_nom` | number | °C | Nominal cold-water outlet temperature (cooling mode) |
+| `ASHPC.T_air_c_nom` | number | °C | Air temperature at nominal condition in cooling mode |
+| `ASHPC.W_standby` | number | W | Standby electrical power |
+| `ASHPC.model_type` | integer | - | Heat pump model type identifier (1=Carnot+PLR model) |
+| `ASHPC.model_par` | array[number] | - | Model parameters (*). |
+
+(*) See [Heat Pump model](Heat-Pump-model)
 
 ---
 
